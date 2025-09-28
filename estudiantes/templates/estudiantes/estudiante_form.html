@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-4" style="position: relative;">
+  <!-- Imagen de fondo semitransparente -->
+  <div style="background: url('/static/estudiantes/img/bg-transparent.png') center/cover no-repeat; opacity: 0.1; position: absolute; top:0; left:0; width:100%; height:100%; z-index: -1;"></div>
+
+  <h1>{{ form.instance.pk|yesno:"Editar estudiante,Nuevo estudiante" }}</h1>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="mb-3">
+      {{ form.nombre.label_tag }}
+      {{ form.nombre }}
+      {{ form.nombre.errors }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.documento_identidad.label_tag }}
+      {{ form.documento_identidad }}
+      {{ form.documento_identidad.errors }}
+    </div>
+
+    <div class="row mb-3">
+      <div class="col">
+        {{ form.grado.label_tag }}
+        {{ form.grado }}
+        {{ form.grado.errors }}
+      </div>
+      <div class="col">
+        {{ form.grupo.label_tag }}
+        {{ form.grupo }}
+        {{ form.grupo.errors }}
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="{% url 'estudiantes:lista' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

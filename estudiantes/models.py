@@ -1,10 +1,10 @@
 from django.db import models
 
 class Estudiante(models.Model):
-    nombre_alumno = models.CharField(max_length=100)
-    documento_identidad = models.CharField(max_length=20, unique=True)
-    grado = models.CharField(max_length=10)
+    nombre = models.CharField(max_length=100, default="Sin nombre")
+    documento_identidad = models.CharField(max_length=20)
+    grado = models.CharField(max_length=20)
     grupo = models.CharField(max_length=10)
 
     def __str__(self):
-        return self.nombre_alumno
+        return self.nombre

@@ -3,12 +3,13 @@
 import os
 import sys
 
-
+# funcion para ejecutar el servidor
 def main():
     """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'datosedu.settings')
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'datosedu.settings') # cofiguracion del proyecto
+    # importa la funcion execute_from_command_line de django
     try:
-        from django.core.management import execute_from_command_line
+        from django.core.management import execute_from_command_line # importa la funcion execute_from_command_line de django
     except ImportError as exc:
         raise ImportError(
             "Couldn't import Django. Are you sure it's installed and "
